@@ -317,7 +317,7 @@ Five progressive experiments are conducted starting from basic path tracking and
 - Avoid static and dynamic obstacles.
 - Recover from navigation failures.
 - Complete navigation waypoints successfuly.
-#### 4.2.2 Navigation Architecture
+#### 4.2.2. Navigation Architecture
 The navigation system consists of the following main components:
 
 | Component | Responsibility | Key Topics |
@@ -332,7 +332,37 @@ The navigation system consists of the following main components:
 | **Velocity Smoother** | Limits velocity and acceleration changes | Subscribes: controller output, `/diff_cont/odom`<br>Publishes: `/cmd_vel` (or smoothed velocity topic) |
 | **Differential Drive Controller** | Converts velocity commands into wheel commands and publishes odometry | Subscribes: `/cmd_vel` (or remapped command topic)<br>Publishes: `/diff_cont/odom`, `/tf` (`odom -> base_link`) |
 
+#### 4.2.3. Navigation Configuration and Parameter Setup
+For the purpose of reproducibility,a consistent Nav2 configuration and paramter setting are used across all experiments.
 
+#### 4.2.3.1. A\* Global Planner & Global Costmap Parameters
+
+| Parameter | Configured Value / Role | Purpose |
+| :--- | :--- | :--- |
+| `planner_plugins` / `GridBased.plugin` | `nav2_navfn_planner/NavfnPlanner` | Implements global path search on the costmap grid |
+| `GridBased.use_astar` | `true` | Enables A\* search over the grid |
+| `GridBased.tolerance` | `0.5` | Goal search tolerance when exact goal cell is blocked |
+| `GridBased.allow_unknown` | `true` | Allows planning through unknown costmap cells |
+| `expected_planner_frequency` | `20.0` (or `2.0`–`5.0` Hz) | Target global planning loop rate |
+| `resolution` / `footprint` | `0.05` m; `[[0.20, 0.11], [0.20, -0.11], [-0.065, -0.11], [-0.065, 0.11]]` | Global costmap grid cell size and robot geometry used for path clearance |
+| `obstacle_layer` / `inflation_layer` | `inflation_radius: 0.25`, `cost_scaling_factor: 3.0`, `/scan` | Marks obstacles and inflates costs around hazards |
+
+#### 4.2.3.2. MPPI Local Controller Parameters
+
+| Parameter | Configured Value / Role | Purpose |
+| :--- | :--- | :--- |
+| `plugin` | `nav2_mppi_controller::MPPIController` | Selects MPPI as the local trajectory controller |
+| `motion_model` | `"DiffDrive"` | Models differential drive kinematics for trajectory rollouts |
+| `batch_size` | `2000` | Number of candidate control sequences sampled per cycle |
+| `time_steps` | `36` | Number of prediction steps per rollout |
+| `model_dt` | `0.05` s | Time step duration between rollout states |
+| `vx_max`, `vx_min` | `0.5`, `0.0` m/s | Maximum forward and minimum linear X velocity limits |
+| `vy_max` | `0.0` m/s | Maximum lateral velocity (zero for differential drive) |
+| `wz_max` | `1.9` rad/s | Maximum angular Z yaw rate limit |
+| `vx_std`, `vy_std`, `wz_std` | `0.2`, `0.0`, `1.0` | Sampling noise standard deviation for linear and angular controls |
+| `temperature` | `0.25` | Controls cost-to-weight sharpness when averaging rollouts |
+| `gamma` | `0.015` | Discount factor applied to trajectory costs over the horizon |
+| Critic weights | `PathAlignCritic` (`12.0`), `PathFollowCritic` (`8.0`), `GoalCritic` (`5.0`), `PreferForwardCritic` (`5.0`), `PathAngleCritic` (`4.0`), `ConstraintCritic` (`4.0`), `CostCritic` (`3.81`), `GoalAngleCritic` (`3.0`) | Balances path tracking, obstacle avoidance, forward motion, and goal alignment |
 <table>
 <tr>
 <td align="center">
