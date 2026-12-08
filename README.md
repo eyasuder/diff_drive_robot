@@ -163,7 +163,7 @@ The navigation system consists of the following main components:
 | **Differential Drive Controller** | Converts velocity commands into wheel commands and publishes odometry | Subscribes: `/cmd_vel` (or remapped command topic)<br>Publishes: `/diff_cont/odom`, `/tf` (`odom -> base_link`) |
 
 #### 3.2.3. Navigation Configuration and Parameter Setup
-For the purpose of reproducibility,a consistent Nav2 configuration and paramter setting are used across all experiments.
+For the purpose of reproducibility, a consistent Nav2 configuration and paramter setting are used across all experiments. `Grid-based A*` and `model predictive path integral (MPPI)` are used as global and local planners, respectively. Some of the configuration and parameter settings are given below. The entire `Nav2` parameter file setup are found [Nav2_params_file] ('here').
 
 #### 3.2.3.1. A\* Global Planner & Global Costmap Parameters
 
@@ -192,22 +192,6 @@ For the purpose of reproducibility,a consistent Nav2 configuration and paramter 
 | `vx_std`, `vy_std`, `wz_std` | `0.2`, `0.0`, `1.0` | Sampling noise standard deviation for linear and angular controls |
 | `temperature` | `0.25` | Controls cost-to-weight sharpness when averaging rollouts |
 | `gamma` | `0.015` | Discount factor applied to trajectory costs over the horizon |
-| Critic weights | `PathAlignCritic` (`12.0`), `PathFollowCritic` (`8.0`), `GoalCritic` (`5.0`), `PreferForwardCritic` (`5.0`), `PathAngleCritic` (`4.0`), `ConstraintCritic` (`4.0`), `CostCritic` (`3.81`), `GoalAngleCritic` (`3.0`) | Balances path tracking, obstacle avoidance, forward motion, and goal alignment |
-
-| Parameter | Value | Purpose |
-| :--- | :--- | :--- |
-| `plugin` | `MPPIController` | Selects MPPI as the local trajectory controller |
-| `motion_model` | `"DiffDrive"` | Models differential drive kinematics for trajectory rollouts |
-| `batch_size` | `2000` | Number of candidate control sequences sampled per cycle |
-| `time_steps` | `36` | Number of prediction steps per rollout |
-| `model_dt` | `0.05` s | Time step duration between rollout states |
-| `vx_max`, `vx_min` | `0.5`, `0.0` m/s | Maximum forward and minimum linear X velocity limits |
-| `vy_max` | `0.0` m/s | Maximum lateral velocity (zero for differential drive) |
-| `wz_max` | `1.9` rad/s | Maximum angular Z yaw rate limit |
-| `vx_std`, `vy_std`, `wz_std` | `0.2`, `0.0`, `1.0` | Sampling noise standard deviation for linear and angular controls |
-| `temperature` | `0.25` | Controls cost-to-weight sharpness when averaging rollouts |
-| `gamma` | `0.015` | Discount factor applied to trajectory costs over the horizon |
-| Critic weights | `PathAlign` `12.0`, `PathFollow` `8.0`, `Goal` `5.0`, `PreferForward` `5.0`, `PathAngle` `4.0`, `Constraint` `4.0`, `Cost` `3.81`, `GoalAngle` `3.0` | Balances path tracking, obstacle avoidance, forward motion, and goal alignment |
 
 <table>
 <tr>
