@@ -1,10 +1,9 @@
 # 2D LiDAR-Based Autonomous Navigation of a Differential Drive Robot
 
-## 📌 Overview
+## 📌 1. Overview
 
 This repository implements autonomous navigation of a differential drive mobile robot using **ROS 2 Humble**. The project leverages a **2D LiDAR (Slamtec RPLIDAR A1)** for simultaneous localization and mapping (SLAM) and **Navigation2 (Nav2)** for path planning, obstacle avoidance, and autonomous navigation. Additionally, it integrates a standard camera and depth camera for visual SLAM, computer vision, and IMU and wheel encoder for sensor fusion. The project is fully validated in both **Gazebo simulation** and on a **real-world hardware platform**. 
-
-### Project Features:
+#### Project Features:
 - ROS2 Humble-based differential drive robot simulation.
 - URDF/Xacro robot description.
 - 2D LiDAR integration, IMU, Camera and Depth Camera integration.
@@ -16,9 +15,9 @@ This repository implements autonomous navigation of a differential drive mobile 
   
 ---
 
-## Hardware Implementation
+## 2. Hardware Implementation
 
-### 🛠 Hardware Components
+### 🛠 2.1. Hardware Components
 
 |Roll No.|           Component                |                 Image                                                                   |      Description   |
 |--------|------------------------------------|-----------------------------------------------------------------------------------------|--------------------|
@@ -35,7 +34,7 @@ This repository implements autonomous navigation of a differential drive mobile 
 
 ---
 
-### Differential Drive Robot Hardware Platform
+### 2.2. Differential Drive Robot Hardware Platform
 
 <table>
 <tr>
@@ -53,7 +52,7 @@ This repository implements autonomous navigation of a differential drive mobile 
 </table>
 
 ---
-### Encoder Driver and Motor Driver Modification
+### 2.3. Encoder Driver and Motor Driver Modification
 This section describes the modification made to `encoder_driver` and `ROSArduinoBridge` sections of the [`ROSArduinoBridge`]( https://github.com/joshnewans/ros_arduino_bridge.git) repository to ensure compatibility  with Arduino Mega 2560. The original repository used Arduino Uno board, so modifications were made to adapt the motor and encoder driver to the Mega 2560.
 - Download motor control code from [`ROSArduinoBridge`]( https://github.com/joshnewans/ros_arduino_bridge.git) repository.
 - Modify the Interrupt routine encoder reading (`encoder_driver`) of `ROSArduinoBridge`:
@@ -148,7 +147,7 @@ This section describes the modification made to `encoder_driver` and `ROSArduino
 - The modified version for this project can be found [`here`]( https://github.com/eyasuder/ros_arduino_bridge)
 
 ---
-### Motor Experiment
+### 2.4. Motor Experiment
 This is to determined the encoder counts per revolution (CPR) of the dc motor and ensure that the encoder reading are persistent with their corresponding motors.  
 - Upload [`ROSArduinoBridge`]( https://github.com/eyasuder/ros_arduino_bridge) to Arduino mega2560.
 - Clone `serial motor demo` from https://github.com/joshnewans/serial_motor_demo.
@@ -185,9 +184,9 @@ This is to determined the encoder counts per revolution (CPR) of the dc motor an
 
 
 
-## 🧠 Software Stack
+## 🧠 3. Software Stack
 
-### Software Requirements
+### 3.1. Software Requirements
 
  <img src="https://img.shields.io/badge/Ubuntu-22.04-E95420?style=for-the-badge&logo=ubuntu&logoColor=white" /> <img src="https://img.shields.io/badge/ROS2-Humble-22314E?style=for-the-badge&logo=ros&logoColor=white" />
  <img src="https://img.shields.io/badge/Gazebo-Fortress-FF6C00?style=for-the-badge&logo=gazebo&logoColor=white" />
@@ -198,7 +197,7 @@ This is to determined the encoder counts per revolution (CPR) of the dc motor an
 
 ---
 
-### ⚙️ Installation
+### ⚙️ 3.2. Installation
 1. Open terminal and Install the required tools:
 ```bash
 sudo apt update
@@ -234,7 +233,7 @@ source ~/diff_ws/install/setup.bash
 
 ---
 
-### 🚀 Running the Project
+### 🚀 3.3. Running the Project
 1. Launch the project:
 ```bash
 ros2 launch diff_drive_robot sim.launch.py
@@ -262,10 +261,10 @@ ros2 launch diff_drive_robot localization_launch.py map:=./path/to/saved/map use
 ros2 launch diff_drive_robot navigation_launch.py use_sim_time:=true map_subscribe_transient_local:=true
 ```
 ---
-## Simulation Results
+## 4. Simulation Results
 
-### Simulation Environment and Mapping
-#### Warehouse simulation Environmment
+### 4.1. Simulation Environment and Mapping
+#### 4.1.1. Warehouse simulation Environmment
 - An industrial warehouse style simulation environment developed using `Gazebo Fortress (Gazebo Sim 6.18.0)` is used and the environment is described using `SDF 1.9` with `ode` physics engine.
 - The warehouse has `20 x 18 x 2 m` dimension, maximum physics step size `0.001 s`, real-time update rate of `1000`, and configured real-time factor of `1.0`.
 <div align="center">
@@ -277,7 +276,7 @@ ros2 launch diff_drive_robot navigation_launch.py use_sim_time:=true map_subscri
 
 ---
 
-#### 🗺️ Mapping 
+#### 🗺️ 4.1.2. Mapping 
 - The warehouse environment is mapped using **SLAM Toolbox** with a **2D LiDAR** sensor.
 - A **2D LiDAR** scans publishes a laser scan on `/scan` topic, wheel odometry estimates robot motion, andd **TF** transformation relates the LiDAR, robot, and odometry frames.
 - The SLAM Toolbox mode is set in **asynchronous mapping mode**.
@@ -310,15 +309,15 @@ ros2 launch diff_drive_robot navigation_launch.py use_sim_time:=true map_subscri
 
 ---
 
-### 🧭 Autonomous Navigation
+### 🧭 4.2. Autonomous Navigation
 Five progressive experiments are conducted starting from basic path tracking and advancing toward complex navigation scenarios.
-#### Primary objective:
+#### 4.2.1. Primary objective:
 - Tracking global paths accurately.
 - Traverse narrow corridors and tight doorways.
 - Avoid static and dynamic obstacles.
 - Recover from navigation failures.
 - Complete navigation waypoints successfuly.
-#### Navigation Architecture
+#### 4.2.2 Navigation Architecture
 The navigation system consists of the following main components:
 
 | Component | Responsibility | Key Topics |
