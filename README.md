@@ -193,6 +193,16 @@ For the purpose of reproducibility, a consistent Nav2 configuration and paramter
 | `temperature` | `0.25` | Controls cost-to-weight sharpness when averaging rollouts |
 | `gamma` | `0.015` | Discount factor applied to trajectory costs over the horizon |
 
+---
+### 3.3.2. 
+
+
+
+
+
+
+
+
 <table>
 <tr>
 <td align="center">
