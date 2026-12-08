@@ -310,7 +310,29 @@ ros2 launch diff_drive_robot navigation_launch.py use_sim_time:=true map_subscri
 
 ---
 
-### 🧭 Navigation
+### 🧭 Autonomous Navigation
+Five progressive experiments are conducted starting from basic path tracking and advancing toward complex navigation scenarios.
+#### Primary objective:
+- Tracking global paths accurately.
+- Traverse narrow corridors and tight doorways.
+- Avoid static and dynamic obstacles.
+- Recover from navigation failures.
+- Complete navigation waypoints successfuly.
+#### Navigation Architecture
+The navigation system consists of the following main components:
+
+| Component | Responsibility | Key Topics |
+| :--- | :--- | :--- |
+| **Map Server** | Provides the static environment map | `/map` (publishes occupancy grid) |
+| **AMCL** | Estimates the robot's position and orientation | Subscribes: `/scan`, `/tf`, `/tf_static`<br>Publishes: `/amcl_pose`, `/tf` (`map -> odom`) |
+| **Global Costmap** | Represents the global environment and obstacles | Subscribes: `/map`, `/scan`, `/tf`<br>Publishes: `/global_costmap/costmap`, `/global_costmap/costmap_updates` |
+| **A\* Global Planner** | Computes a collision-free global path | Subscribes: `/global_costmap/costmap`<br>Publishes: `/plan` |
+| **Behavior Tree Navigator** | Coordinates planning, control, and recovery behaviors | Action: `/navigate_to_pose`<br>Subscribes: `/diff_cont/odom`, `/tf` |
+| **Local Costmap** | Maintains the robot's local obstacle representation | Subscribes: `/scan`, `/tf` (`odom -> base_link`)<br>Publishes: `/local_costmap/costmap`, `/local_costmap/costmap_updates` |
+| **MPPI Local Controller** | Generates optimized velocity commands using sampled trajectories | Subscribes: `/plan`, `/local_costmap/costmap`, `/diff_cont/odom`<br>Publishes: `/local_plan`, controller velocity output |
+| **Velocity Smoother** | Limits velocity and acceleration changes | Subscribes: controller output, `/diff_cont/odom`<br>Publishes: `/cmd_vel` (or smoothed velocity topic) |
+| **Differential Drive Controller** | Converts velocity commands into wheel commands and publishes odometry | Subscribes: `/cmd_vel` (or remapped command topic)<br>Publishes: `/diff_cont/odom`, `/tf` (`odom -> base_link`) |
+
 
 <table>
 <tr>
