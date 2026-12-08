@@ -163,7 +163,7 @@ The navigation system consists of the following main components:
 | **Differential Drive Controller** | Converts velocity commands into wheel commands and publishes odometry | Subscribes: `/cmd_vel` (or remapped command topic)<br>Publishes: `/diff_cont/odom`, `/tf` (`odom -> base_link`) |
 
 #### 3.2.3. Navigation Configuration and Parameter Setup
-For the purpose of reproducibility, a consistent Nav2 configuration and paramter setting are used across all experiments. `Grid-based A*` and `model predictive path integral (MPPI)` are used as global and local planners, respectively. Some of the configuration and parameter settings are given below. The entire `Nav2` parameter file setup are found [Nav2_params_file] ('here').
+For the purpose of reproducibility, a consistent Nav2 configuration and paramter setting are used across all experiments. `Grid-based A*` and `model predictive path integral (MPPI)` are used as global and local planners, respectively. Some of the configuration and parameter settings are given below. The entire `Nav2` parameter file setup are found [`Nav2_params.yaml`](https://github.com/eyasuder/diff_drive_robot/blob/master/src/diff_drive_robot/config/nav2_params.yaml).
 
 #### 3.2.3.1. A\* Global Planner & Global Costmap Parameters
 
