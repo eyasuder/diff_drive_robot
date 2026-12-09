@@ -194,7 +194,9 @@ For the purpose of reproducibility, a consistent Nav2 configuration and paramter
 | `gamma` | `0.015` | Discount factor applied to trajectory costs over the horizon |
 
 ---
-### 3.3.2. 
+### 3.2.4. Navigation Experiment
+#### 3.2.4.1. Straight-Line Tracking and Goal convergence
+The objective is to evaluate path tracking, and final orientation alignment.
 
 
 
