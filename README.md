@@ -494,7 +494,7 @@ src
 
 ---
 ## 7. Acknowledgement
-- This project uses and modifies code from [Articulated Robotics](https://articulatedrobotics.xyz/) by Josh Newans.
+- [Articulated Robotics](https://articulatedrobotics.xyz/) by Josh Newans.
 - [ROS2](https://www.ros.org/) - Robot Operating System 2.
 - [ros2_control](https://control.ros.org/rolling/index.html) - Robot hardware and controller framework.
 - [slam_toolbox](https://github.com/SteveMacenski/slam_toolbox) - 2D SLAM Implementation.
