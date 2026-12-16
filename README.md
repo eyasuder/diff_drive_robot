@@ -198,27 +198,23 @@ For the purpose of reproducibility, a consistent Nav2 configuration and paramter
 #### 3.2.4.1. Straight-Line Tracking and Goal convergence
 The objective is to evaluate path tracking, and final orientation alignment.
 
-
-
-
-
-
-====----------------------
-
 <table>
 <tr>
 <td align="center">
 <b>Global cost map</b><br>
 <img src="https://github.com/user-attachments/assets/dbc460bd-654b-44d0-85ac-031345445a2b" " width="600" height="600">
-<video src="https://github.com/user-attachments/assets/5ba1655c-bca6-42cb-9042-bd11ef00e408" width="200" height="200" controls></video>
-</td>
 
 <td align="center">
-<video src="https://github.com/user-attachments/assets/3962f8b8-645d-402b-b86f-6dca71b6336d" width="200" height="200" controls></video>
-<video src="https://github.com/user-attachments/assets/11b53332-b588-49ed-924d-598235bc7554" width="200" height="200" controls></video>
+<video src="https://github.com/user-attachments/assets/862e8930-c6b5-43fb-83f9-56a34aa55049" width="200" height="200" controls></video>
+</td>
 </td>
 </tr>
 </table>
+
+### Performance metrics
+| Navigation Experiment | Goal | Navigation Time | Navigation Status | Recoveries | Final Goal XY Error | Final Goal Angle Error |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| Straight-line tracking | `(0.0, 0.0, 20.0°)` → `(9.0, 0.5, 14.2°)` | 18.169 s | ✅ Success | 0 | 0.20 m | 14.2° |
 
 ---
 
