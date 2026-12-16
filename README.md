@@ -211,11 +211,11 @@ The objective is to evaluate path tracking, and final orientation alignment.
 </tr>
 </table>
 
-### Performance metrics
-| Navigation Experiment |  Goal (m, deg) | Number of Test Run| Final Goal Pose Error  | Navigation Time | Navigation Status | Recoveries|
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| Straight-line | `(0.2643, -0.0049, -1.877°)` → `(9.0, -0.5, 0.0°)` | 1 | `(0.2020 m, 10.37°)` | 18.169 s |  ✅ Succeeded | 0 |
 
+### Performance metrics
+| Navigation Experiment | Start → Goal (m, deg) | XY / Angle Tol. | Number of Test Run | Final Goal Pose Error (vs. Tol.) | Navigation Time | Navigation Status | Recoveries |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Straight-line | `(0.2643, -0.0049, -1.877°)` → `(9.0, -0.5, 0.0°)` | `0.20 m` / `14.32°` (`0.25 rad`) | 1 | `(0.2020 m [>0.20 m], 10.37° [≤14.32°])` | 18.619 s | ✅ Succeeded | 0 |
 ---
 
 ## 4. Real Robot Experiment 
