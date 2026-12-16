@@ -212,9 +212,9 @@ The objective is to evaluate path tracking, and final orientation alignment.
 </table>
 
 ### Performance metrics
-| Navigation Experiment | Goal | Navigation Time | Navigation Status | Recoveries | Final Goal XY Error | Final Goal Angle Error |
+| Navigation Experiment |  Goal (m, deg) | Number of Test Run| Final Goal Pose Error  | Navigation Time | Navigation Status | Recoveries|
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| Straight-line tracking | `(0.0, 0.0, 20.0°)` → `(9.0, 0.5, 14.2°)` | 18.169 s | ✅ Success | 0 | 0.20 m | 14.2° |
+| Straight-line | `(0.2643, -0.0049, -1.877°)` → `(9.0, -0.5, 0.0°)` | 1 | `(0.2020 m, 10.37°)` | 18.169 s |  ✅ Succeeded | 0 |
 
 ---
 
