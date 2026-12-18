@@ -197,49 +197,24 @@ For the purpose of reproducibility, a consistent Nav2 configuration and paramter
 ### 3.2.4. Navigation Experiment
 #### 3.2.4.1. Straight-Line Tracking and Goal convergence
 - The objective is to evaluate path tracking, and final orientation alignment.
-- To keep consistency across multiple test trials, the initial pose is published via `/initialpose` topic instead    of using rviz2 `pose estimate`:
+- To keep consistency across multiple test trials, the initial pose is published via `/initialpose` topic instead    of using rviz2 `pose estimate` tool:
   ```bash
-  ros2 topic pub --once /initialpose geometry_msgs/msg/PoseWithCovarianceStamped "{header: {frame_id: 'map'}, pose: {pose: {position: {x: 0.264307, y: -0.00490808, z: 0.0},
-  orientation: {x: 0.0, y: 0.0, z: -0.0163798, w: 0.999866}},
-  covariance: [0.25, 0.0, 0.0, 0.0, 0.0, 0.0,
-               0.0, 0.25, 0.0, 0.0, 0.0, 0.0,
-               0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
-               0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
-               0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
-               0.0, 0.0, 0.0, 0.0, 0.0, 0.0685]}}"
-
+  ros2 topic pub --once /initialpose geometry_msgs/msg/PoseWithCovarianceStamped "{header: {frame_id: 'map'}, pose: {pose: {position: {x: 0.264307, y: -0.00490808, z: 0.0}, orientation: {x: 0.0, y: 0.0, z: -0.0163798, w: 0.999866}}, covariance: [0.25, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.25, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0685]}}
   ```
-  ```bash
-  ros2 topic pub --once /initialpose geometry_msgs/msg/PoseWithCovarianceStamped "{
-  header: {
-    frame_id: 'map'
-  },
+- The `goal pose` is published as well via :
+```bash
+ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose "{
   pose: {
+    header: {frame_id: 'map'},
     pose: {
-      position: {
-        x: 0.264307,
-        y: -0.00490808,
-        z: 0.0
-      },
-      orientation: {
-        x: 0.0,
-        y: 0.0,
-        z: -0.0163798,
-        w: 0.999866
-      }
-    },
-    covariance: [
-      0.25, 0.0, 0.0, 0.0, 0.0, 0.0,
-      0.0, 0.25, 0.0, 0.0, 0.0, 0.0,
-      0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
-      0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
-      0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
-      0.0, 0.0, 0.0, 0.0, 0.0, 0.0685
-    ]
+      position: {x: -9.0, y: -0.5, z: 0.0},
+      orientation: {x: 0.0, y: 0.0, z: 0.0, w: 1.0}
+    }
   }
-}" ```
+}" --feedback
+```
 
-- 
+
 <table>
 <tr>
 <td align="center">
