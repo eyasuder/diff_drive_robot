@@ -198,7 +198,7 @@ For the purpose of reproducibility, a consistent Nav2 configuration and paramter
 ### 3.2.4. Navigation Experiment
 #### 3.2.4.1. Straight-Line Tracking and Goal convergence
 - The objective is to evaluate path tracking, and final orientation alignment.
-- To keep consistency across multiple test trials, the initial pose is published via `/initialpose` topic instead    of using rviz2 `pose estimate` tool:
+- To keep consistency across multiple test trials, the initial pose is sent via `/initialpose` action instead of using rviz2 `pose estimate` tool:
   ```bash
   ros2 topic pub --once /initialpose geometry_msgs/msg/PoseWithCovarianceStamped "{header: {frame_id: 'map'}, pose: {pose: {position: {x: 0.264307, y: -0.00490808, z: 0.0}, orientation: {x: 0.0, y: 0.0, z: -0.0163798, w: 0.999866}}, covariance: [0.25, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.25, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0685]}}
   ```
@@ -230,16 +230,37 @@ ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose "{
 
 
 ### 🔗 Performance metrics
-| Navigation Experiment | Start → Goal (m, deg) | XY / Angle Tolerance | Number of Test Run | Final Goal Pose Error (vs. goal Tolerance) | Navigation Time | Navigation Status | Recoveries |
+| Navigation Experiment | Start → Goal (m, deg) | XY / Angle Tolerance | Number of Test Run | Final Goal Pose Error | Navigation Time | Navigation Status | Recoveries |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| Straight-line | `(0.2643, -0.0049, -1.877°)` → `(9.0, -0.5, 0.0°)` | `0.20 m` / `(`0.25 rad`) | 2 | `≤ 0.2133 m / ≤ 0.2547 rad` | ≤ 18.70 s | ✅ Succeeded | 0 |
+| Straight-line | `(0.2643, -0.0049, -1.877°)` → `(9.0, -0.5, 0.0°)` | `0.20 m, 0.25 rad`) | 2 | `≤ 0.2133 m / ≤ 0.2547 rad` | ≤ 18.70 s | ✅ Succeeded | 0 |
+
 ---
 
-#### 3.2.4.2. Multiple waypoints tracking
+#### 3.2.4.2. Navigation Waypoints tracking
+- The robot is required to track multiple navigation waypoints.
+- The navigation waypoints are summarized as follows: 
+### Waypoint Summary
 
+| Waypoint | X (m) | Y (m) | Yaw (rad) | Yaw (degrees) |
+|:--------:|------:|------:|----------:|--------------:|
+| 1 | 0.457978 | -7.73595 | -1.31703 | -75.45° |
+| 2 | 6.57664 | 5.09924 | -0.02909 | -1.67° |
+| 3 | -3.63189 | 6.78216 | 2.65315 | 152.05° |
+| 4 | -5.86112 | -3.89665 | 3.10719 | 178.08° |
 
+**Navigation order:** Waypoint 1 → Waypoint 2 → Waypoint 3 → Waypoint 4.
 
-
+<table>
+<tr>
+<td align="center">
+<img src="https://github.com/user-attachments/assets/77a7d922-5958-4b0e-b48e-f2be5059a997" " width="600" height="600">
+<b>Global cost map</b><br>
+<td align="center">
+<video src="https://github.com/user-attachments/assets/862e8930-c6b5-43fb-83f9-56a34aa55049" width="200" height="200" controls></video>
+</td>
+</td>
+</tr>
+</table>
 
 
 
