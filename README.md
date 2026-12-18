@@ -236,10 +236,9 @@ ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose "{
 
 ---
 
-#### 3.2.4.2. Navigation Waypoints tracking
+#### 3.2.4.2. Waypoints Tracking Experiment
 - The robot is required to track multiple navigation waypoints.
 - The navigation waypoints are summarized as follows: 
-### Waypoint Summary
 
 | Waypoint | X (m) | Y (m) | Yaw (rad) | Yaw (degrees) |
 |:--------:|------:|------:|----------:|--------------:|
@@ -253,10 +252,10 @@ ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose "{
 <table>
 <tr>
 <td align="center">
-<img src="https://github.com/user-attachments/assets/77a7d922-5958-4b0e-b48e-f2be5059a997" " width="600" height="600">
-<b>Global cost map</b><br>
+<img src="https://github.com/user-attachments/assets/47863c57-a7ba-4088-909d-ccce948c3bfa" " width="900" height="800">
+<sub>Warehouse with waypoints marked by sphereical beacons</sub>
 <td align="center">
-<video src="https://github.com/user-attachments/assets/862e8930-c6b5-43fb-83f9-56a34aa55049" width="200" height="200" controls></video>
+<video src="https://github.com/user-attachments/assets/b009bad9-c5cf-4ff2-91f7-f7b5d87055ef" width="200" height="200" controls></video>
 </td>
 </td>
 </tr>
@@ -264,6 +263,15 @@ ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose "{
 
 
 
+
+
+
+
+
+
+
+
+---
 
 ## 4. Real Robot Experiment 
 
