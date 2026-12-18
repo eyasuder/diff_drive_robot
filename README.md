@@ -143,10 +143,11 @@ ros2 launch diff_drive_robot navigation_launch.py use_sim_time:=true map_subscri
 Five progressive experiments are conducted starting from basic path tracking and advancing toward complex navigation scenarios.
 #### 3.2.1. Primary objective:
 - Tracking global paths accurately.
+- Complete navigation waypoints successfuly.
 - Traverse narrow corridors and tight doorways.
 - Avoid static and dynamic obstacles.
 - Recover from navigation failures.
-- Complete navigation waypoints successfuly.
+  
 #### 3.2.2. Navigation Architecture
 The navigation system consists of the following main components:
 
@@ -233,6 +234,15 @@ ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose "{
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | Straight-line | `(0.2643, -0.0049, -1.877°)` → `(9.0, -0.5, 0.0°)` | `0.20 m` / `(`0.25 rad`) | 2 | `≤ 0.2133 m / ≤ 0.2547 rad` | ≤ 18.70 s | ✅ Succeeded | 0 |
 ---
+
+#### 3.2.4.2. Multiple waypoints tracking
+
+
+
+
+
+
+
 
 ## 4. Real Robot Experiment 
 
