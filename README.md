@@ -196,14 +196,13 @@ For the purpose of reproducibility, a consistent Nav2 configuration and paramter
 ---
 ### 3.2.4. Navigation Experiment
 #### 3.2.4.1. Straight-Line Tracking and Goal convergence
-The objective is to evaluate path tracking, and final orientation alignment.
-
+- The objective is to evaluate path tracking, and final orientation alignment.
+- After loading the saved map using Nav2 `localization.
 <table>
 <tr>
 <td align="center">
-<b>Global cost map</b><br>
 <img src="https://github.com/user-attachments/assets/dbc460bd-654b-44d0-85ac-031345445a2b" " width="600" height="600">
-
+<b>Global cost map</b><br>
 <td align="center">
 <video src="https://github.com/user-attachments/assets/862e8930-c6b5-43fb-83f9-56a34aa55049" width="200" height="200" controls></video>
 </td>
@@ -213,9 +212,9 @@ The objective is to evaluate path tracking, and final orientation alignment.
 
 
 ### Performance metrics
-| Navigation Experiment | Start → Goal (m, deg) | XY / Angle Tol. | Number of Test Run | Final Goal Pose Error (vs. Tol.) | Navigation Time | Navigation Status | Recoveries |
+| Navigation Experiment | Start → Goal (m, deg) | XY / Angle Tolerance | Number of Test Run | Final Goal Pose Error (vs. goal Tolerance) | Navigation Time | Navigation Status | Recoveries |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| Straight-line | `(0.2643, -0.0049, -1.877°)` → `(9.0, -0.5, 0.0°)` | `0.20 m` / `14.32°` (`0.25 rad`) | 1 | `(0.2020 m [>0.20 m], 10.37° [≤14.32°])` | 18.619 s | ✅ Succeeded | 0 |
+| Straight-line | `(0.2643, -0.0049, -1.877°)` → `(9.0, -0.5, 0.0°)` | `0.20 m` / `14.32°` (`0.25 rad`) | 2 | `(0.2020 m [>0.20 m], 10.37° [≤14.32°])` | 18.619 s | ✅ Succeeded | 0 |
 ---
 
 ## 4. Real Robot Experiment 
