@@ -228,10 +228,10 @@ ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose "{
 </table>
 
 
-### Performance metrics
+### 🔗 Performance metrics
 | Navigation Experiment | Start → Goal (m, deg) | XY / Angle Tolerance | Number of Test Run | Final Goal Pose Error (vs. goal Tolerance) | Navigation Time | Navigation Status | Recoveries |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| Straight-line | `(0.2643, -0.0049, -1.877°)` → `(9.0, -0.5, 0.0°)` | `0.20 m` / `14.32°` (`0.25 rad`) | 2 | `(0.2020 m [>0.20 m], 10.37° [≤14.32°])` | 18.619 s | ✅ Succeeded | 0 |
+| Straight-line | `(0.2643, -0.0049, -1.877°)` → `(9.0, -0.5, 0.0°)` | `0.20 m` / `(`0.25 rad`) | 2 | `≤ 0.2133 m / ≤ 0.2547 rad` | ≤ 18.70 s | ✅ Succeeded | 0 |
 ---
 
 ## 4. Real Robot Experiment 
