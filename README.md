@@ -237,8 +237,7 @@ ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose "{
 ---
 
 #### 3.2.4.2. Waypoints Tracking Experiment
-- The robot is required to track multiple navigation waypoints.
-- The navigation waypoints are summarized as follows: 
+- The robot is required to track multiple navigation waypoints. The navigation waypoints are summarized as follows: 
 
 | Waypoint | X (m) | Y (m) | Yaw (rad) | Yaw (degrees) |
 |:--------:|------:|------:|----------:|--------------:|
@@ -247,7 +246,8 @@ ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose "{
 | 3 | -3.63189 | 6.78216 | 2.65315 | 152.05° |
 | 4 | -5.86112 | -3.89665 | 3.10719 | 178.08° |
 
-**Navigation order:** Waypoint 1 → Waypoint 2 → Waypoint 3 → Waypoint 4.
+- The **Navigation order:** Waypoint 1 → Waypoint 2 → Waypoint 3 → Waypoint 4.
+- The navigation waypoints are sent via `/navigate_through_poses` action command.
 
 <table>
 <tr>
@@ -260,9 +260,6 @@ ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose "{
 </td>
 </tr>
 </table>
-
-
-
 
 
 ---
