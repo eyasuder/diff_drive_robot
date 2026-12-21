@@ -261,6 +261,12 @@ ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose "{
 </tr>
 </table>
 
+### Performance metrics
+| Navigation Experiment | Start → Goal (m, deg) | XY / Angle Tolerance | Number of Test Run | Final Goal Pose Error | Navigation Time | Navigation Status | Recoveries |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Waypoint | |  | 3 |  |  | ✅ Succeeded | 0 |
+
+#### 3.2.4.2. Obstacle avoidance Experiment
 
 ---
 
