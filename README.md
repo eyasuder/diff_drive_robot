@@ -255,17 +255,11 @@ ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose "{
 <img src="https://github.com/user-attachments/assets/47863c57-a7ba-4088-909d-ccce948c3bfa" " width="900" height="800">
 <sub>Warehouse with waypoints marked by sphereical beacons</sub>
 <td align="center">
-<video src="https://github.com/user-attachments/assets/b009bad9-c5cf-4ff2-91f7-f7b5d87055ef" width="200" height="200" controls></video>
+<video src="https://github.com/user-attachments/assets/965895fb-9cd5-43f6-82e9-87f184d92eef" width="200" height="200" controls></video>
 </td>
 </td>
 </tr>
 </table>
-
-
-
-
-
-
 
 
 
