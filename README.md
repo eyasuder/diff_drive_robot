@@ -310,7 +310,7 @@ ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose "{
 <tr>
 <td align="center">
 <b></b><br>
-<img width="600" height="600" alt="Wiring_diagram" src="./src/diff_drive_robot/Files/images//hardware_components/Diff_robot_back.jpg" />
+<img width="800" height="600" alt="Wiring_diagram" src="./src/diff_drive_robot/Files/images//hardware_components/Diff_robot_back.jpg" />
 <td align="center">
 <video src="https://github.com/user-attachments/assets/0c4dd308-184a-4c3b-8323-fc9707faef78" width="200" height="200" controls></video>
 </td>
