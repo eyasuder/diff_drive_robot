@@ -136,7 +136,8 @@ ros2 launch diff_drive_robot navigation_launch.py use_sim_time:=true map_subscri
    </td>
 </tr>
 </table>
-<img width="210" height="152" alt="gazebo_sim" src="https://github.com/user-attachments/assets/d5ece3ed-e1d3-492a-8dd1-8be3174fba83" />
+
+
 ---
 
 ### 🧭 3.2. Autonomous Navigation
@@ -268,7 +269,17 @@ ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose "{
 
 #### 3.2.4.2. Obstacle avoidance Experiment
 
-<img width="2560" height="1600" alt="Dynamic_environment_sim" src="https://github.com/user-attachments/assets/8dc8ff67-4cd5-430c-bcd5-f25d07fa9843" />
+<table>
+<tr>
+<td align="center">
+<img width="600" height="600" alt="Dynamic_environment_sim" src="https://github.com/user-attachments/assets/8dc8ff67-4cd5-430c-bcd5-f25d07fa9843" />
+<sub>Dynamic simulation environment</sub>
+<td align="center">
+<video src="https://github.com/user-attachments/assets/1fc9733e-17c1-4803-a747-ce1a89230d49" width="200" height="200" controls></video>
+</td>
+</td>
+</tr>
+</table>
 
 ---
 
