@@ -136,7 +136,7 @@ ros2 launch diff_drive_robot navigation_launch.py use_sim_time:=true map_subscri
    </td>
 </tr>
 </table>
-
+<img width="210" height="152" alt="gazebo_sim" src="https://github.com/user-attachments/assets/d5ece3ed-e1d3-492a-8dd1-8be3174fba83" />
 ---
 
 ### 🧭 3.2. Autonomous Navigation
