@@ -4,16 +4,15 @@
 
 This repository implements autonomous navigation of a differential drive mobile robot using **ROS 2 Humble**. The project leverages a **2D LiDAR (Slamtec RPLIDAR A1)** for simultaneous localization and mapping (SLAM) and **Navigation2 (Nav2)** for path planning, obstacle avoidance, and autonomous navigation. Additionally, it integrates a standard camera and depth camera for visual SLAM, computer vision, and IMU and wheel encoder for sensor fusion. The project is fully validated in both **Gazebo simulation** and on a **real-world hardware platform**. 
 #### Project Features:
-
-	✅ ROS2 Humble-based differential drive robot simulation.
-	✅ URDF/Xacro robot description.
-	✅ 2D LiDAR integration, IMU, Camera and Depth Camera integration.
-	✅ SLAM using SLAM Toolbox.
-	✅ Autonomous navigation using Navigation2.
-	✅ Obstacle avoidance, and object detection.
-	✅ Gazebo Fortress simulation.
-	✅ Real robot implementation.
-  
+✅ ROS2 Humble-based differential drive robot simulation.  
+✅ URDF/Xacro robot description.  
+✅ 2D LiDAR integration, IMU, Camera and Depth Camera integration.  
+✅ SLAM using SLAM Toolbox.  
+✅ Autonomous navigation using Navigation2.  
+✅ Obstacle avoidance, and object detection.  
+✅ Gazebo Fortress simulation.  
+✅ Real robot implementation.  
+	
 ---
 
 ## 🧠 2. Software Stack
@@ -65,7 +64,7 @@ source ~/diff_ws/install/setup.bash
 
 ---
 
-### 🚀 2.3. Running the Project
+### 🚀 2.3. Quick Start
 1. Launch the project:
 ```bash
 ros2 launch diff_drive_robot sim.launch.py
@@ -268,6 +267,8 @@ ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose "{
 | Waypoint | |  | 3 |  |  | ✅ Succeeded | 0 |
 
 #### 3.2.4.2. Obstacle avoidance Experiment
+
+<img width="2560" height="1600" alt="Dynamic_environment_sim" src="https://github.com/user-attachments/assets/8dc8ff67-4cd5-430c-bcd5-f25d07fa9843" />
 
 ---
 
