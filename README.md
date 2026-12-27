@@ -131,7 +131,7 @@ ros2 launch diff_drive_robot navigation_launch.py use_sim_time:=true map_subscri
      <b>Warehouse Mapping</b>
    </td>
    <td align="center">
-     <img src="./src/diff_drive_robot/Files/images/simulation_images/Map.png"" width="500" height="500">
+     <img src="./src/diff_drive_robot/Docs/images/simulation_images/Map.png"" width="500" height="500">
      <b>Occupancy grid map</b>
    </td>
 </tr>
@@ -289,16 +289,16 @@ ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose "{
 
 |Roll No.|           Component                |                 Image                                                                   |      Description   |
 |--------|------------------------------------|-----------------------------------------------------------------------------------------|--------------------|
-|    1   | Raspberry Pi 4                     | <img width="250" height="150" alt="Raspberry_pi_4" src="./src/diff_drive_robot/Files/images/hardware_components/Raspberry_pi_4.png" />| Main onboard computer |
-|    2   | Arduino Mega 2560                  |  <img width="250" height="150" alt="Arduino_mega_2560" src="./src/diff_drive_robot/Files/images/hardware_components/Arduino_mega_2560.png" />| Low-level motor controller |
-|    3   | 2D LiDAR                           |  <img width="250" height="200" alt="Rplidar_a1" src="./src/diff_drive_robot/Files/images/hardware_components/Rplidar_a1.png" />| Environment perception |
-|    4   | L298N Motor Driver                 | <img width="250" height="150" alt="L298N_motor_driver" src="./src/diff_drive_robot/Files/images/hardware_components/L298N_motor_driver.png" />| DC motors controls |
-|    5   | DC Geared Motors (with encoders)   | <img width="250" height="150" alt="Encoder_DC_motor" src="./src/diff_drive_robot/Files/images/hardware_components/Encoder_DC_motor.png" />| Two 12V 130rpm geared dc motors |
-|    6   | Caster Wheel                       | <img width="100" height="100" alt="Castor_wheel" src="./src/diff_drive_robot/Files/images/hardware_components/Castor_wheel.png" /> | Robot support |
-|    7   | 3S LiPo Battery                    | <img width="250" height="150" alt="Lipo_battery" src="./src/diff_drive_robot/Files/images/hardware_components/Lipo_battery.png" />| 5000 mAh 11.1v 3S Lipo battery for powering the robot |
-|    8   | DC-DC Buck Converter               | <img width="250" height="250" alt="DC_to_DC_converter" src="./src/diff_drive_robot/Files/images/hardware_components/DC_to_DC_converter.png" />| High-power step-down XL4015 5A 75W variable DC converter 5v supply for electronics |
+|    1   | Raspberry Pi 4                     | <img width="250" height="150" alt="Raspberry_pi_4" src="./src/diff_drive_robot/Docs/images/hardware_components/Raspberry_pi_4.png" />| Main onboard computer |
+|    2   | Arduino Mega 2560                  |  <img width="250" height="150" alt="Arduino_mega_2560" src="./src/diff_drive_robot/Docs/images/hardware_components/Arduino_mega_2560.png" />| Low-level motor controller |
+|    3   | 2D LiDAR                           |  <img width="250" height="200" alt="Rplidar_a1" src="./src/diff_drive_robot/Docs/images/hardware_components/Rplidar_a1.png" />| Environment perception |
+|    4   | L298N Motor Driver                 | <img width="250" height="150" alt="L298N_motor_driver" src="./src/diff_drive_robot/Docs/images/hardware_components/L298N_motor_driver.png" />| DC motors controls |
+|    5   | DC Geared Motors (with encoders)   | <img width="250" height="150" alt="Encoder_DC_motor" src="./src/diff_drive_robot/Docs/images/hardware_components/Encoder_DC_motor.png" />| Two 12V 130rpm geared dc motors |
+|    6   | Caster Wheel                       | <img width="100" height="100" alt="Castor_wheel" src="./src/diff_drive_robot/Docs/images/hardware_components/Castor_wheel.png" /> | Robot support |
+|    7   | 3S LiPo Battery                    | <img width="250" height="150" alt="Lipo_battery" src="./src/diff_drive_robot/Docs/images/hardware_components/Lipo_battery.png" />| 5000 mAh 11.1v 3S Lipo battery for powering the robot |
+|    8   | DC-DC Buck Converter               | <img width="250" height="250" alt="DC_to_DC_converter" src="./src/diff_drive_robot/Docs/images/hardware_components/DC_to_DC_converter.png" />| High-power step-down XL4015 5A 75W variable DC converter 5v supply for electronics |
 |    9   | Robot Chassis                      |                                                                                         | - |
-|    10   |Gamepad controller                  | <img width="250" height="200" alt="Remote_controller" src="./src/diff_drive_robot/Files/images/hardware_components/Remote_controller.png" />| Xbox Microsoft 4th generation wireless controller for remote control |
+|    10   |Gamepad controller                  | <img width="250" height="200" alt="Remote_controller" src="./src/diff_drive_robot/Docs/images/hardware_components/Remote_controller.png" />| Xbox Microsoft 4th generation wireless controller for remote control |
 
 ---
 
@@ -308,11 +308,11 @@ ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose "{
 <tr>
 <td align="center">
 <b></b><br>
-<img width="400" height="400" alt="Wiring_diagram" src="./src/diff_drive_robot/Files/images/hardware_components/Diff_robot_right.jpg" />
-<img width="400" height="400" alt="Wiring_diagram" src="./src/diff_drive_robot/Files/images//hardware_components/Diff_robot_left.jpg" />
+<img width="400" height="400" alt="Wiring_diagram" src="./src/diff_drive_robot/Docs/images/hardware_components/Diff_robot_right.jpg" />
+<img width="400" height="400" alt="Wiring_diagram" src="./src/diff_drive_robot/Docs/images//hardware_components/Diff_robot_left.jpg" />
 </td>
 <td align="center">
-<img width="400" height="400" alt="Wiring_diagram" src="./src/diff_drive_robot/Files/images//hardware_components/Diff_robot_back.jpg" />
+<img width="400" height="400" alt="Wiring_diagram" src="./src/diff_drive_robot/Docs/images//hardware_components/Diff_robot_back.jpg" />
 <video src="https://github.com/user-attachments/assets/5a1af23a-5dcf-43fd-aae2-492f7fd122ab" width="200" height="200" controls></video>
 </td>
 </tr>
@@ -322,7 +322,7 @@ ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose "{
 <tr>
 <td align="center">
 <b></b><br>
-<img width="800" height="600" alt="Wiring_diagram" src="./src/diff_drive_robot/Files/images//hardware_components/Diff_robot_back.jpg" />
+<img width="800" height="600" alt="Wiring_diagram" src="./src/diff_drive_robot/Docs/images//hardware_components/Diff_robot_back.jpg" />
 <td align="center">
 <video src="https://github.com/user-attachments/assets/0c4dd308-184a-4c3b-8323-fc9707faef78" width="200" height="200" controls></video>
 </td>
@@ -436,11 +436,11 @@ This is to determined the encoder counts per revolution (CPR) of the dc motor an
 <table>
 <tr>
   <td align="center">
-     <img width="600" height="600" src="./src/diff_drive_robot/Files/images/simulation_images/Wiring_diagram.png"/><br>
+     <img width="600" height="600" src="./src/diff_drive_robot/Docs/images/simulation_images/Wiring_diagram.png"/><br>
      <b>Wiring</b><br>
   </td>
   <td align= "center">
-     <img src="./src/diff_drive_robot/Files/images/simulation_images/motor_wiring_demo.jpeg" width="600" height="600">
+     <img src="./src/diff_drive_robot/Docs/images/simulation_images/motor_wiring_demo.jpeg" width="600" height="600">
 	 <b>Wiring demo</b>
   </td>
 </tr>
@@ -468,7 +468,7 @@ This is to determined the encoder counts per revolution (CPR) of the dc motor an
 	
 <td align="center">
 <b>Map</b><br>
-<img src="./src/diff_drive_robot/Files/images/simulation_images/Room_mapping.png"" width="600" height="600">
+<img src="./src/diff_drive_robot/Docs/images/simulation_images/Room_mapping.png"" width="600" height="600">
 </td>
 </tr>
 </table>
@@ -514,7 +514,7 @@ src
     │   │   ├── slam_mapping.rviz
     │   │   ├── slam.rviz
     │   │   └── twist_mux.yaml
-    │   ├── Files
+    │   ├── Docs
     │   │   ├── images
     │   │   └── videos
     │   ├── .gitignore
