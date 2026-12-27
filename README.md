@@ -506,13 +506,8 @@ src
     │   │   ├── ekf.yaml
     │   │   ├── gz_bridge.yaml
     │   │   ├── joystick.yaml
-    │   │   ├── lidar_scan.rviz
     │   │   ├── mapper_params_online_async.yaml
     │   │   ├── nav2_params.yaml
-    │   │   ├── robot_drive.rviz
-    │   │   ├── robot.rviz
-    │   │   ├── slam_mapping.rviz
-    │   │   ├── slam.rviz
     │   │   └── twist_mux.yaml
     │   ├── Docs
     │   │   ├── images
@@ -541,16 +536,7 @@ src
     │   │   ├── ros2_control.xacro
     │   │   └── wheel_macro.xacro
     │   └── worlds
-    │       ├── demo_world_fortress.sdf
-    │       ├── empty.world
-    │       ├── gazebo_lidarSensor2
-    │       ├── gazebo_lidarSensor.world
-    │       ├── laser.world
-    │       ├── obstacle
-    │       ├── wall_obstacle.world
-    │       ├── ware1_sample.sdf
-    │       ├── warehouse_world.sdf
-    │       └── ware_sample.sdf    
+    │       ├── warehouse.sdf   
     └── serial_motor_demo
 
 ```
