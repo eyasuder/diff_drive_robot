@@ -39,7 +39,7 @@ Thumbs.db
 /src/diff_drive_robot/worlds/warehouse_world.sdf
 /src/diff_drive_robot/worlds/Warehouse11.sdf
 /src/diff_drive_robot/worlds/gazebo_lidarSensor2/
-
+/src/diff_drive_robot/worlds/obstacle/
 # Temporary RViz configuration
 /src/diff_drive_robot/config/Navig_config.rviz
 
