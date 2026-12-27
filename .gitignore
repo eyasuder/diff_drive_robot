@@ -27,5 +27,20 @@ Thumbs.db
 *~
 *.data
 *.gpm
+/demo_world_fortress.sdf
+/empty.world
+/gazebo_lidarSensor.world
+/laser.world
+/modifiedwarehouse.sdf
+/wall_obstacle.world
+/ware1_sample.sdf
+/Warehouse11.sdf
+/warehouse_world.sdf
+/ware_sample.sdf
+/rosbag_data
+/Navig_config.rviz
+/sav3map.pgm
+/serial3map.posegraph
+/gazebo_lidarSensor2
 
 
