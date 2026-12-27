@@ -27,22 +27,19 @@ Thumbs.db
 *~
 *.data
 *.gpm
-/demo_world_fortress.sdf
-/empty.world
-/gazebo_lidarSensor.world
-/laser.world
-/modifiedwarehouse.sdf
-/wall_obstacle.world
-/ware1_sample.sdf
-/Warehouse11.sdf
-/warehouse_world.sdf
-/ware_sample.sdf
-/rosbag_data
-/Navig_config.rviz
-/sav3map.pgm
-/Warehouse11.sdf
-/serial3map.posegraph
-/gazebo_lidarSensor2
-/obstacles.world
+# Temporary Gazebo world files
+/src/diff_drive_robot/worlds/demo_world_fortress.sdf
+/src/diff_drive_robot/worlds/empty.world
+/src/diff_drive_robot/worlds/gazebo_lidarSensor.world
+/src/diff_drive_robot/worlds/laser.world
+/src/diff_drive_robot/worlds/modifiedwarehouse.sdf
+/src/diff_drive_robot/worlds/wall_obstacle.world
+/src/diff_drive_robot/worlds/ware1_sample.sdf
+/src/diff_drive_robot/worlds/ware_sample.sdf
+/src/diff_drive_robot/worlds/warehouse_world.sdf
+/src/diff_drive_robot/worlds/Warehouse11.sdf
+/src/diff_drive_robot/worlds/gazebo_lidarSensor2/
 
+# Temporary RViz configuration
+/src/diff_drive_robot/config/Navig_config.rviz
 
