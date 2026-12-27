@@ -273,7 +273,7 @@ ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose "{
 <tr>
 <td align="center">
 <img width="500" height="300" alt="Dynamic_environment_sim" src="https://github.com/user-attachments/assets/8dc8ff67-4cd5-430c-bcd5-f25d07fa9843" />
-<sub>Dynamic simulation environment</sub>
+<sub>warehouse with dynamic obstacles</sub>
 <td align="center">
 <video src="https://github.com/user-attachments/assets/1fc9733e-17c1-4803-a747-ce1a89230d49" width="200" height="200" controls></video>
 </td>
@@ -322,7 +322,7 @@ ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose "{
 <tr>
 <td align="center">
 <b></b><br>
-<img width="800" height="600" alt="Wiring_diagram" src="./src/diff_drive_robot/Docs/images//hardware_components/Diff_robot_back.jpg" />
+<img width="1000" height="600" alt="Wiring_diagram" src="./src/diff_drive_robot/Docs/images//hardware_components/Diff_robot_back.jpg" />
 <td align="center">
 <video src="https://github.com/user-attachments/assets/0c4dd308-184a-4c3b-8323-fc9707faef78" width="200" height="200" controls></video>
 </td>
