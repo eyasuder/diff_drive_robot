@@ -40,7 +40,9 @@ Thumbs.db
 /rosbag_data
 /Navig_config.rviz
 /sav3map.pgm
+/Warehouse11.sdf
 /serial3map.posegraph
 /gazebo_lidarSensor2
+/obstacles.world
 
 
