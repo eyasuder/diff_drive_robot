@@ -6,11 +6,11 @@
 <xacro:include filename="$(find diff_drive_robot)/robot_urdf_description/wheel_macro.xacro"/>
 
 <!-- Define chassisproperties -->
-<xacro:property name="chassis_length" value="0.25"/> 
+<xacro:property name="chassis_length" value="0.265"/> 
 <xacro:property name="chassis_width" value="0.17"/>
 <xacro:property name="chassis_height" value="0.14"/>
 <xacro:property name="chassis_mass" value="0.7"/> 
-<xacro:property name="chassis_offset_x" value="0.045"/> <!-- relative base link-->
+<xacro:property name="chassis_offset_x" value="0.065"/> <!-- relative base link-->
 <xacro:property name= "chassis_offset_z" value= "0.023"/> <!-- relative base link-->
 <!--  wheel properties -->
 <xacro:property name="driven_wheel_thickness" value="0.026"/>
@@ -23,7 +23,8 @@
 <xacro:property name="castor_wheel_mass" value="0.01"/> <!--change with actual mass -->
 <xacro:property name= "castor_wheel_offset_x" value="0.215"/>
 <!--<xacro:property name= "castor_wheel_offset_z" value="${-driven_wheel_radius + castor_wheel_radius}"/> --><!-- relative to chassis-->
-<xacro:property name= "castor_wheel_offset_z" value="${-0.035}"/> <!-- relative to chassis-->
+<!--<xacro:property name= "castor_wheel_offset_z" value="${-0.035}"/>  relative to chassis-->
+<xacro:property name="castor_wheel_offset_z" value="${-driven_wheel_radius - chassis_offset_z + castor_wheel_radius}"/> <!-- Evaluates to -0.0365 m -->
 
 <!--constants-->
 <xacro:property name="PI" value="3.14159"/>
@@ -66,21 +67,22 @@
   </material>
 
 
-<!--setting up the base link-->
-<link name="base_link">
-</link>
-
-<!-- adding base foot print link for simultanuous localization and mapping-->
+<!--setting up the base footprint link on the ground plane-->
 <link name="base_footprint">
 </link>
 
-<joint name ="base_footprint_joint" type="fixed">
+<!--setting up the base link at the wheel axle height from the ground-->
+<link name="base_link">
+</link>
+
+<joint name="base_footprint_joint" type="fixed">
     <parent link="base_link"/>
     <child link="base_footprint"/>
-    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <!-- Elevate base_link by the wheel radius so the wheels rest on the ground -->
+    <origin xyz="0 0 ${-driven_wheel_radius}" rpy="0 0 0"/>
 </joint>
 
-<!--##################### robot chassis link ##################-->
+<!--############ robot chassis link #########-->
 
 <link name="chassis_link">
     <visual>

@@ -715,5 +715,18 @@
         <falloff>0</falloff>
       </spot>
     </light>
+    <model name="wp1_marker">
+      <static>true</static>
+      <pose>0.457978 -7.73595 0.5 0 0 -1.3168</pose>
+      <link name="link">
+        <visual name="post">
+          <geometry><cylinder><radius>0.12</radius><length>1.0</length></cylinder></geometry>
+          <material>
+            <ambient>0.9 0.1 0.1 0.6</ambient>
+            <diffuse>0.9 0.1 0.1 0.6</ambient>
+          </material>
+        </visual>
+      </link>
+    </model>
   </world>
 </sdf>

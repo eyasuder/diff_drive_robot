@@ -24,6 +24,19 @@ diff_cont:
     wheel_radius: 0.0325
     use_stamped_vel: false
 
+    # Velocity and Acceleration Limits
+    linear.x.has_velocity_limits: true
+    linear.x.max_velocity: 0.5        # <-- Must be specified!-->
+    linear.x.min_velocity: -0.5
+    linear.x.has_acceleration_limits: true
+    linear.x.max_acceleration: 2.5
+    linear.x.min_acceleration: -2.5
+    angular.z.has_velocity_limits: true
+    angular.z.max_velocity: 1.0        # <-- Must be specified!-->
+    angular.z.has_acceleration_limits: true
+    angular.z.max_acceleration: 3.2
+    angular.z.min_acceleration: -3.2 
+    
 
 # 2. IMU SENSOR BROADCASTER CONFIG
 # ==========================================

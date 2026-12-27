@@ -8,6 +8,7 @@ slam_toolbox:
     ceres_trust_strategy: LEVENBERG_MARQUARDT
     ceres_dogleg_type: TRADITIONAL_DOGLEG
     ceres_loss_function: None
+    use_sim_time: true
   
     # ROS Parameters
     odom_frame: odom
@@ -24,17 +25,18 @@ slam_toolbox:
     #map_file_name: /home/josh/diff_robot/serialize_map
     #map_start_pose: [0.0, 0.0, 0.0]
     #map_start_at_dock: false
-    scan_queue_size: 1
+    scan_queue_size: 10 # 1 # this is the queue size for the scan subscriber, if you have a lot of lag, increase this number, only used in async_mode
     debug_logging: false
     throttle_scans: 1
     transform_publish_period: 0.02 #if 0 never publishes odometry
     map_update_interval: 5.0
+    minimum_travel_heading: 0.1 # added to prevent the robot from moving too far before a new scan is taken, if the robot is moving slowly, this can be set to 0.0
     resolution: 0.05
     min_laser_range: 0.1 #for rastering images
     max_laser_range: 12.0 #for rastering images
     minimum_time_interval: 0.05
     transform_timeout: 1.0
-    transform_torlerance: 0.05
+    transform_tolerance: 0.5 #0.05
     tf_buffer_duration: 30.0
     stack_size_to_use: 40000000 #// program needs a larger stack size to serialize large maps
     enable_interactive_mode: true
@@ -44,6 +46,7 @@ slam_toolbox:
     use_scan_barycenter: true
     minimum_travel_distance: 0.2 #0.5
     minimum_travel_heading: 0.2 #0.5
+    check_min_dist_and_heading_precisely: true # later check if the robot has moved enough to warrant a new scan if rotational odometry is poor.
     scan_buffer_size: 10
     scan_buffer_maximum_scan_distance: 10.0
     link_match_minimum_response_fine: 0.1  

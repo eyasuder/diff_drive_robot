@@ -715,5 +715,231 @@
         <falloff>0</falloff>
       </spot>
     </light>
+
+    <model name="wp1_marker">
+      <static>true</static>
+      <pose>0.457978 -7.73595 0.5 0 0 -1.3168</pose>
+      <link name="link">
+        <visual name="beacon">
+          <geometry>
+            <sphere><radius>0.18</radius></sphere>
+          </geometry>
+          <material>
+            <ambient>1 0 0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <emissive>0.8 0.05 0.05 1.0</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wp2_marker">
+      <static>true</static>
+      <pose>6.57664 5.09924 0.5 0 0 -1.3168</pose>
+      <link name="link">
+        <visual name="beacon">
+          <geometry>
+            <sphere><radius>0.18</radius></sphere>
+          </geometry>
+          <material>
+            <ambient>1 0 0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <emissive>0.8 0.05 0.05 1.0</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wp3_marker">
+      <static>true</static>
+      <pose>-3.63189 6.78216 0.5 0 0 -1.3168</pose>
+      <link name="link">
+        <visual name="beacon">
+          <geometry>
+            <sphere><radius>0.18</radius></sphere>
+          </geometry>
+          <material>
+            <ambient>1 0 0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <emissive>0.8 0.05 0.05 1.0</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wp4_marker">
+      <static>true</static>
+      <pose>-5.86112 -3.89665 0.5 0 0 -1.3168</pose>
+      <link name="link">
+        <visual name="beacon">
+          <geometry>
+            <sphere><radius>0.18</radius></sphere>
+          </geometry>
+          <material>
+            <ambient>1 0 0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <emissive>0.8 0.05 0.05 1.0</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <actor name="dynamic_obstacle1">
+      <skin>
+        <filename>https://gazebosim.org Box/tip/files/meshes/cardboard_box.dae</filename>
+        <scale>0.001</scale>
+      </skin>
+      <link name="link">
+        <visual name="vis">
+          <geometry><box><size>0.5 0.5 0.9</size></box></geometry>
+          <material>
+            <ambient>1.0 0.55 0.0 1.0</ambient>
+            <diffuse>1.0 0.55 0.0 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+      <script>
+        <loop>true</loop>
+        <auto_start>true</auto_start>
+        <trajectory id="0" type="square">
+         <!-- Forward path: y = 4.5 -> 2.0 -> 0.5 -->
+          <waypoint><time>0.0</time><pose>2.5 4.5 0.45 0 0 0</pose></waypoint>
+          <waypoint><time>8.0</time><pose>2.5 2.0 0.45 0 0 0</pose></waypoint>
+          <waypoint><time>14.0</time><pose>2.5 0.5 0.45 0 0 0</pose></waypoint>
+          <!-- Return path: y = 0.5 -> 2.0 -> 4.5 -->
+          <waypoint><time>20.0</time><pose>2.5 2.0 0.45 0 0 0</pose></waypoint>
+          <waypoint><time>28.0</time><pose>2.5 4.5 0.45 0 0 0</pose></waypoint>
+        </trajectory>
+     </script>
+    </actor>
+    <actor name="dynamic_obstacle2">
+      <skin>
+        <filename>https://gazebosim.org Box/tip/files/meshes/cardboard_box.dae</filename>
+        <scale>0.001</scale>
+      </skin>
+      <link name="link">
+        <visual name="vis">
+          <geometry><box><size>0.5 0.5 0.9</size></box></geometry>
+          <material>
+            <ambient>1.0 0.55 0.0 1.0</ambient>
+            <diffuse>1.0 1.0 0.0 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+      <script>
+        <loop>true</loop>
+        <auto_start>true</auto_start>
+        <trajectory id="0" type="square">
+          <waypoint><time>0.0</time><pose>-2.6 -3.5 0.45 0 0 0</pose></waypoint>
+          <waypoint><time>14.0</time><pose>-2.6 3.5 0.45 0 0 0</pose></waypoint>
+          <waypoint><time>28.0</time><pose>-2.6 -3.5 0.45 0 0 0</pose></waypoint>
+        </trajectory>
+     </script>
+    </actor>
+    <actor name="dynamic_obstacle3">
+      <skin>
+        <filename>https://gazebosim.org Box/tip/files/meshes/cardboard_box.dae</filename>
+        <scale>0.001</scale>
+      </skin>
+      <link name="link">
+        <visual name="vis">
+          <geometry><box><size>0.5 0.5 0.9</size></box></geometry>
+          <material>
+            <ambient>1.0 0.55 0.0 1.0</ambient>
+            <diffuse>1.0 0.2 0.0 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+      <script>
+        <loop>true</loop>
+        <auto_start>true</auto_start>
+        <trajectory id="0" type="square">
+        <waypoint><time>0.0</time><pose>0.9 -3.5 0.45 0 0 0</pose></waypoint>
+        <waypoint><time>14.0</time><pose>0.9  3.5 0.45 0 0 0</pose></waypoint>
+        <waypoint><time>28.0</time><pose>0.9 -3.5 0.45 0 0 0</pose></waypoint>
+        </trajectory>
+     </script>
+    </actor>
+    <actor name="dynamic_obstacle4">
+      <skin>
+        <filename>https://gazebosim.org Box/tip/files/meshes/cardboard_box.dae</filename>
+        <scale>0.001</scale>
+      </skin>
+      <link name="link">
+        <visual name="vis">
+          <geometry><box><size>0.5 0.5 0.9</size></box></geometry>
+          <material>
+            <ambient>1.0 0.55 0.0 1.0</ambient>
+            <diffuse>0.5 0.2 0.0 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+      <script>
+        <loop>true</loop>
+        <auto_start>true</auto_start>
+        <trajectory id="0" type="square">
+        <waypoint><time>0.0</time><pose>2.0  -3.5 0.45 0 0 0</pose></waypoint>
+        <waypoint><time>8.0</time><pose>2.0  -2.0 0.45 0 0 0</pose></waypoint>
+        <waypoint><time>14.0</time><pose>2.0  -1.0 0.45 0 0 0</pose></waypoint>
+         <!-- Return path: y = 0.5 -> 2.0 -> 4.5 -->
+        <waypoint><time>20.0</time><pose>2.0 -2.0 0.45 0 0 0</pose></waypoint>
+        <waypoint><time>28.0</time><pose>2.0 -3.5 0.45 0 0 0</pose></waypoint>
+        </trajectory>
+     </script>
+    </actor>
+    <actor name="dynamic_obstacle5">
+      <skin>
+        <filename>https://gazebosim.org Box/tip/files/meshes/cardboard_box.dae</filename>
+        <scale>0.001</scale>
+      </skin>
+      <link name="link">
+        <visual name="vis">
+          <geometry><box><size>0.5 0.5 0.9</size></box></geometry>
+          <material>
+            <ambient>1.0 0.55 0.0 1.0</ambient>
+            <diffuse>0.2 0.2 0.0 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+      <script>
+        <loop>true</loop>
+        <auto_start>true</auto_start>
+        <trajectory id="0" type="square">
+        <waypoint><time>0.0</time><pose>-2.0  -3.5 0.45 0 0 0</pose></waypoint>
+        <waypoint><time>8.0</time><pose>-2.0  -2.0 0.45 0 0 0</pose></waypoint>
+        <waypoint><time>14.0</time><pose>-2.0  -1.0 0.45 0 0 0</pose></waypoint>
+         <!-- Return path: y = 0.5 -> 2.0 -> 4.5 -->
+        <waypoint><time>20.0</time><pose>-2.0 -2.0 0.45 0 0 0</pose></waypoint>
+        <waypoint><time>28.0</time><pose>-2.0 -3.5 0.45 0 0 0</pose></waypoint>
+        </trajectory>
+     </script>
+    </actor>
+     <actor name="dynamic_obstacle6">
+      <skin>
+        <filename>https://gazebosim.org Box/tip/files/meshes/cardboard_box.dae</filename>
+        <scale>0.001</scale>
+      </skin>
+      <link name="link">
+        <visual name="vis">
+          <geometry><box><size>0.5 0.5 0.9</size></box></geometry>
+          <material>
+            <ambient>1.0 0.55 0.0 1.0</ambient>
+            <diffuse>0.9 0.9 0.0 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+      <script>
+        <loop>true</loop>
+        <auto_start>true</auto_start>
+        <trajectory id="0" type="square">
+        <waypoint><time>0.0</time><pose>-2.0  3.5 0.45 0 0 0</pose></waypoint>
+        <waypoint><time>8.0</time><pose>-2.0  2.0 0.45 0 0 0</pose></waypoint>
+        <waypoint><time>14.0</time><pose>-2.0  1.0 0.45 0 0 0</pose></waypoint>
+         <!-- Return path: y = 0.5 -> 2.0 -> 4.5 -->
+        <waypoint><time>20.0</time><pose>-2.0 2.0 0.45 0 0 0</pose></waypoint>
+        <waypoint><time>28.0</time><pose>-2.0 3.5 0.45 0 0 0</pose></waypoint>
+        </trajectory>
+     </script>
+    </actor>
+
   </world>
 </sdf>
