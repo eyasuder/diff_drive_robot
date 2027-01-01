@@ -448,7 +448,7 @@ This is to determined the encoder counts per revolution (CPR) of the dc motor an
 <tr>
    <td align="center">
      <video src="https://github.com/user-attachments/assets/19398011-af18-4047-8f3f-b6f6d7177571" width="30%" controls></video>
-     <b>Motor Experiment Demo</b>
+	 <sub>Motor Experiment to ensure the wiring are correct</sub>
    </td>
    <td align="center">
     <img width="550" height="600" alt="ROS_Arduino" src="https://github.com/user-attachments/assets/f36cc306-e795-43fa-8bd7-49df767a8932" />
