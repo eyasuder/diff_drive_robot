@@ -437,11 +437,11 @@ This is to determined the encoder counts per revolution (CPR) of the dc motor an
 <tr>
   <td align="center">
      <img width="600" height="600" src="./src/diff_drive_robot/Docs/images/simulation_images/Wiring_diagram.png"/><br>
-     <b>Wiring</b><br>
+	 <sub>Wiring diagram</sub>
   </td>
   <td align= "center">
      <img src="./src/diff_drive_robot/Docs/images/simulation_images/motor_wiring_demo.jpeg" width="600" height="600">
-	 <b>Wiring demo</b>
+	 <sub>Wiring Demo</sub>
   </td>
 </tr>
 	
@@ -452,7 +452,7 @@ This is to determined the encoder counts per revolution (CPR) of the dc motor an
    </td>
    <td align="center">
     <img width="550" height="600" alt="ROS_Arduino" src="https://github.com/user-attachments/assets/f36cc306-e795-43fa-8bd7-49df767a8932" />
-     <b>ROS to Motor Communication Layer</b>
+	<sub>ROS to Motor Communication Layer</sub>
    </td>
 </tr>
 </table>
