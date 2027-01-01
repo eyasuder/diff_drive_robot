@@ -137,7 +137,6 @@ ros2 launch diff_drive_robot navigation_launch.py use_sim_time:=true map_subscri
 </tr>
 </table>
 
-
 ---
 
 ### 🧭 3.2. Autonomous Navigation
@@ -216,7 +215,6 @@ ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose "{
 }" --feedback
 ```
 
-
 <table>
 <tr>
 <td align="center">
@@ -228,7 +226,6 @@ ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose "{
 </td>
 </tr>
 </table>
-
 
 ### Performance metrics
 | Navigation Experiment | Start → Goal (m, deg) | XY / Angle Tolerance | Number of Test Run | Final Goal Pose Error | Navigation Time | Navigation Status | Recoveries |
@@ -460,6 +457,7 @@ This is to determined the encoder counts per revolution (CPR) of the dc motor an
 ---
 
 ### 4.5. Indoor Mapping using SLAM toolbox
+The Raspberry
 <table>
 <tr>
 <td align="center">
